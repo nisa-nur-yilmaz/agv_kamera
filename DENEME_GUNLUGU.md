@@ -32,7 +32,7 @@ Dosyalar. Üç kalibrasyonu ayrı .npz dosyalarına ve raporlara kaydettim. QR �
 
 13-14 Aralık: QR kodu ve mesafe ölçümü
 
-QR üretimi. qr_olustur.py ile "YZT - MERGEN PARS - PALET 1" metnini 300 DPI'da A4'e yerleştirdim. Çıktı hedeften küçük baskılandı, siyah dış kenarı cetvelle ölçtüm: 96 mm (başka bir ölçümde 93 mm okumuştum). qr_pose.py içinde QR_BOYUT_MM = 96.0 kullandım.
+QR üretimi. qr_olustur.py ile "YZT - MERGEN PARS - PALET 1" metnini 300 DPI'da A4'e yerleştirdim. Çıktı hedeften küçük baskılandı, siyah dış kenarı cetvelle ölçtüm: 96 mm. qr_pose.py içinde QR_BOYUT_MM = 96.0 kullandım.
 
 Konum hesabı. qr_pose.py QR'ın 4 köşesini bulup solvePnP ile derinlik (Z), doğrusal mesafe, yön açısı, duruş (yaw) ve eğim (pitch) hesaplıyor. Köşeleri geri izdüşürüp köşe hatasını da gösteriyor.
 

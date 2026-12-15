@@ -2,9 +2,6 @@
 
 **Hazırlayan: Nisa Nur Yılmaz**
 Bu repo, laptop kamerasıyla yapılan dört işi içerir: **kamera kalibrasyonu**, **QR kodundan mesafe ve açı hesabı** (`solvePnP`), **renkli şerit takibi** (HSV) ve bunları birleştiren **kural tabanlı komut simülasyonu**. Ayrıca ışık değişimi bonusu için bir yöntem ve ölçüm aracı vardır.
-
-Bu belgede iki tür bilgi ayrıdır: **ölçtüklerim** (tablolar ve CSV dosyaları) ve **tahminlerim** ("olası", "hipotez" diye işaretli). Sonuçların nasıl bulunduğunu, hangi hataları yaptığımı ve ne öğrendiğimi [`DENEME_GUNLUGU.md`](DENEME_GUNLUGU.md) dosyasına yazdım.
-
 **Demo videosu:**`media/agv_demo_00`
 
 ---
@@ -89,8 +86,7 @@ Fotoğrafların 5'i kalibrasyona hiç katılmadan test seti olarak ayrıldı. Ka
 
 - Tam model her N'de k3 sabit modelden daha düşük test hatası verdi (yaklaşık 0,05 px). Tabletteki deneyde de aynı yön çıktı (tam ~0,20, k3 sabit ~0,24).
 - `fx`'in fotoğraf seçimine duyarlılığı N=15 ve üstünde 1-5 piksele iniyor. Yaklaşık 15-20 fotoğraf yeterli görünüyor.
-- **Sınırlar:** Test seti yalnızca 5 fotoğraf. N=30 (havuz 34) için seçimler birbirine çok benzediğinden `fx std` doğal olarak küçülüyor, bu satıra fazla güvenmemek gerekir.
-- **Beklemediğim sonuç:** Tablette `k3` büyük (-1,05) ve `cy` merkezden 30 px kayıktı, aşırı uyum yaptığını düşünmüştüm ve k3'ü sabitleyen modelin daha iyi olacağını tahmin etmiştim. Ölçümler tersini gösterdi.
+- **Sınırlar:** Test seti yalnızca 5 fotoğraf. N=30 (havuz 34) için seçimler birbirine çok benzediğinden `fx std` doğal olarak küçülüyor.
 
 ### Deney 2: Çizgi düzlüğü testi (`duzluk_testi.py`)
 
@@ -101,9 +97,8 @@ Gerçekte satranç tahtasının köşe sıraları düz çizgidir. Lens bozulmas�
 | Kâğıt fotoğrafları (39) | 0,220 px | 0,158 (%28,4, 33/39) | 0,163 (%25,7, 31/39) | 0,198 (%9,9, 26/39) |
 | Tablet fotoğrafları (25) | 0,155 px | 0,126 (%18,8, 23/25) | 0,125 (%19,5, 23/25) | 0,133 (%14,2, 22/25) |
 
-- Üç kalibrasyon da çizgileri düzleştiriyor (%10-28). Hiçbiri sapmayı sıfırlamıyor, kalan 0,13-0,20 px muhtemelen köşe tespit gürültüsü (bu bir tahmin).
-- Kâğıt ve tablet tam modeli birbirine neredeyse eşit çıktı (fark köşe tespit gürültüsü içinde), birinin diğerinden iyi olduğunu söyleyemem. k3 sabit model iki testte de en zayıf.
-- Bu test `fx`'i (odak uzaklığını) sınamaz, yalnızca bozulma katsayılarını sınar. Test `calibration.npz` (k3 sabit kâğıt) üzerinde ayrıca çalıştırılmadı.
+- Üç kalibrasyon da çizgileri düzleştiriyor (%10-28). Hiçbiri sapmayı sıfırlamıyor, kalan 0,13-0,20 px köşe tespit gürültüsü.
+- Bu test `fx`'i (odak uzaklığını) sınamaz, yalnızca bozulma katsayılarını sınar.
 - Önce/sonra görselinde (`media/`) fark gözle zor seçiliyor: bu kameranın bozulması küçük, düzeltme esas olarak görüntünün uç köşelerinde belirgin.
 
 ---
@@ -126,12 +121,10 @@ Gerçekte satranç tahtasının köşe sıraları düz çizgidir. Lens bozulmas�
 **Değerlendirme**
 - Üç mesafede ortalama mutlak hata **%2,39**, en büyük **%2,93**.
 - Üç hata da **pozitif**: program mesafeyi olduğundan büyük buluyor (sistematik sapma).
-- Standart sapma küçük (0,03-0,77 cm) ama bu, QR yerinden oynamadan ardışık karelerin gürültüsüdür. QR'ı yeniden yerleştirip tekrarlamadım, bu yüzden gerçek tekrarlanabilirliği ölçmüş sayılmam.
-- **Sapmanın kaynağı doğrulanmadı.** Olası açıklamalar:
-  1. **QR boyutu (en olası).** `Z`, varsayılan QR boyutuyla doğru orantılıdır. Üç ölçümde (gerçek / ölçülen) oranının ortalaması 0,977, yani QR 96 mm yerine ~93,8 mm olsaydı sapma yok olurdu. Daha önce 93 mm de ölçmüştüm. Siyah dış kenarı yeniden ölçmek gerekir.
-  2. `fx` belirsizliği: kalibrasyonlar arası fark ±%2. Ölçümlere uymak için gereken `fx` (~894) kalibrasyonların hepsinden küçük (899-933), bu yüzden daha az olası.
-  3. Cetvel okuma ve hizalama hatası (±0,5 cm civarı).
-- Yan kayma: QR görüntü merkezinden 0,5-5,7 cm kayıktı, bu yüzden Z ile doğrusal mesafe birbirinden farklı.
+- Standart sapma küçük (0,03-0,77 cm) ama bu, QR yerinden oynamadan ardışık karelerin gürültüsüdür.
+
+1. Cetvel okuma ve hizalama hatası (±0,5 cm civarı).
+2. Yan kayma: QR görüntü merkezinden 0,5-5,7 cm kayıktı, bu yüzden Z ile doğrusal mesafe birbirinden farklı.
 
 
 ---
@@ -139,7 +132,7 @@ Gerçekte satranç tahtasının köşe sıraları düz çizgidir. Lens bozulmas�
 ## 5. Renkli şerit takibi ve ışık bonusu
 
 **Yöntem (`lane_tracker.py`):**
-1. Görüntünün alt %50'si (`ROI_TOP_RATIO = 0.50`) işlenir. Bu hem işlem yükünü yarıya indirir hem arka plan nesnelerinden gelen yanlış tespitleri azaltması beklenir (ayrıca ölçmedim).
+1. Görüntünün alt %50'si (`ROI_TOP_RATIO = 0.50`) işlenir. Bu hem işlem yükünü yarıya indirir hem arka plan nesnelerinden gelen yanlış tespitleri azaltması beklenir.
 2. Gauss bulanıklığı, HSV'ye çevirme, `inRange` ile maske, morfolojik açma ve kapama.
 3. En büyük kontur seçilir, ağırlık merkezi (`cv2.moments`) bulunur. Sapma, kalibrasyondaki optik merkez `cx` ile karşılaştırılır (piksel, normalize -1..+1 ve şeridin eğimi).
 

@@ -1,0 +1,4 @@
+tarih_saat,kalibrasyon,gercek_cm,n,z_ort_cm,z_std_cm,mesafe_ort_cm,mesafe_std_cm,hata_cm,hata_yuzde,yan_kayma_cm,yaw_ort_der,reproj_ort_px,not
+14.12.2026 01:53,calibration.npz,34.0,30,34.94,0.033,35.15,0.034,+0.94,+2.77,+3.1,+1.5,0.69,
+14.12.2026 01:55,calibration.npz,53.0,30,53.78,0.116,54.80,0.116,+0.78,+1.47,+5.7,+5.3,0.88,
+14.12.2026 01:59,calibration.npz,100.0,30,102.93,0.772,104.90,0.782,+2.93,+2.93,+0.5,-3.0,0.52,

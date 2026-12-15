@@ -1,0 +1,18 @@
+import numpy as np
+d = np.load("calibration_tablet_fixk3.npz")
+K, dist = d["camera_matrix"], d["dist_coeffs"].ravel()
+w, h = d["image_size"]
+txt = f"""KAMERA KALİBRASYONU ÖZETİ
+Çözünürlük: {w}x{h}
+Tahta: 8x5 iç köşe, kare kenarı 19.7 mm
+Model: k3 sabit (0)
+Toplanan fotoğraf: 25, köşesi bulunan: 25, kullanılan: 25
+Ortalama hata: {float(d['mean_error']):.3f} px
+OpenCV RMS: {float(d['rms']):.3f}
+Kamera matrisi:
+{np.array2string(K, precision=2, suppress_small=True)}
+Bozulma katsayıları (k1 k2 p1 p2 k3):
+{np.array2string(dist, precision=5)}
+"""
+open("calibration_report_tablet_fixk3.txt", "w", encoding="utf-8").write(txt)
+print(txt)

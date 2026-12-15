@@ -1,0 +1,15 @@
+KAMERA KALİBRASYONU ÖZETİ
+Çözünürlük: 1280x720
+Tahta: 8x5 iç köşe, kare kenarı 30.1 mm
+Model: k3 sabit (0)
+Toplanan fotoğraf: 39, köşesi bulunan: 39, kullanılan: 39
+Elenen fotoğraflar (> 1.0 px): yok
+Ortalama hata, eleme öncesi: 0.450 px
+Ortalama hata, eleme sonrası: 0.450 px
+OpenCV RMS: 0.471
+Kamera matrisi:
+[[915.83   0.   632.68]
+ [  0.   912.52 376.36]
+ [  0.     0.     1.  ]]
+Bozulma katsayıları (k1 k2 p1 p2 k3):
+[-0.114    0.17449 -0.00025 -0.00195  0.     ]
